@@ -1,0 +1,8 @@
+/* Schrift liegt lokal, damit keine Besucherdaten an Google gehen */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  src: url('plus-jakarta-sans.woff2') format('woff2');
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}

@@ -4,7 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>by.a.caro — UGC Content Creator Portfolio</title>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<meta name="description" content="UGC Content Creator aus dem Allgäu: authentische Short-Form Videos für TikTok, Reels & Paid Ads. Fitness, Ernährung, Produkttests & Travel.">
+<link rel="canonical" href="https://byacaro.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:url" content="https://byacaro.github.io/">
+<meta property="og:title" content="by.a.caro — UGC Content Creator">
+<meta property="og:description" content="Authentische Short-Form Videos für TikTok, Reels & Paid Ads.">
+<meta property="og:image" content="https://byacaro.github.io/profilbild.jpg">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="fonts/fonts.css">
 <style>
   :root {
     --bg-main: #faf8f5;
@@ -19,7 +28,7 @@
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
 
   body {
     font-family: 'Plus Jakarta Sans', sans-serif;
@@ -225,7 +234,7 @@
   .video-container {
     position: relative;
     width: 100%;
-    height: 420px;
+    aspect-ratio: 9 / 16;
     background: #000;
   }
 
@@ -233,6 +242,21 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
+  }
+
+  .video-placeholder { display: none; }
+
+  .video-container.is-missing { background: var(--accent-sand-light); }
+  .video-container.is-missing video { display: none; }
+  .video-container.is-missing .video-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #8c6d32;
+    font-size: 0.9rem;
+    font-weight: 600;
   }
 
   .card-body { padding: 1.3rem; }
@@ -366,6 +390,17 @@
   footer a { color: var(--text-muted); text-decoration: none; margin-left: 1.2rem; transition: color 0.2s; }
   footer a:hover { color: var(--text-primary); }
 
+  a:focus-visible, button:focus-visible, .form-control:focus-visible { outline: 2px solid #8c6d32; outline-offset: 2px; }
+
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+  @media (max-width: 480px) {
+    .nav-links { gap: 0.9rem; }
+    .nav-links a[href="#services"] { display: none; }
+    .btn-nav { padding: 8px 12px; white-space: nowrap; }
+    .contact-form { padding: 1.4rem; }
+  }
+
   @media (max-width: 850px) {
     .hero { grid-template-columns: 1fr; padding-top: 6.5rem; gap: 2.5rem; }
     .hero-media { order: -1; }
@@ -388,6 +423,7 @@
   </div>
 </nav>
 
+<main>
 <!-- HERO SECTION -->
 <section class="hero">
   <div>
@@ -408,7 +444,7 @@
 
   <div class="hero-media">
     <div class="profile-frame">
-      <img src="profilbild.jpg" alt="by.a.caro Profile">
+      <img src="profilbild.jpg" alt="Caro sitzt am Strand auf einem Felsen und lächelt" width="960" height="1260">
     </div>
   </div>
 </section>
@@ -441,9 +477,10 @@
   <div class="portfolio-grid">
     <div class="showcase-card">
       <div class="video-container">
-        <video controls playsinline poster="profilbild.jpg">
-          <source src="video1.mp4" type="video/mp4">
+        <video controls playsinline preload="metadata" poster="videos/video1.jpg" aria-label="Video: Ehrlicher Test im Alltag">
+          <source src="videos/video1.mp4" type="video/mp4" onerror="this.closest('.video-container').classList.add('is-missing')">
         </video>
+        <div class="video-placeholder">Video folgt in Kürze</div>
       </div>
       <div class="card-body">
         <span class="card-tag">Produkttest & Alltag</span>
@@ -454,9 +491,10 @@
 
     <div class="showcase-card">
       <div class="video-container">
-        <video controls playsinline poster="profilbild.jpg">
-          <source src="video2.mp4" type="video/mp4">
+        <video controls playsinline preload="metadata" poster="videos/video2.jpg" aria-label="Video: Ästhetischer Travel-Content">
+          <source src="videos/video2.mp4" type="video/mp4" onerror="this.closest('.video-container').classList.add('is-missing')">
         </video>
+        <div class="video-placeholder">Video folgt in Kürze</div>
       </div>
       <div class="card-body">
         <span class="card-tag">Travel & Vlogs</span>
@@ -467,9 +505,10 @@
 
     <div class="showcase-card">
       <div class="video-container">
-        <video controls playsinline poster="profilbild.jpg">
-          <source src="video3.mp4" type="video/mp4">
+        <video controls playsinline preload="metadata" poster="videos/video3.jpg" aria-label="Video: High-Protein & Pre-Workout Routine">
+          <source src="videos/video3.mp4" type="video/mp4" onerror="this.closest('.video-container').classList.add('is-missing')">
         </video>
+        <div class="video-placeholder">Video folgt in Kürze</div>
       </div>
       <div class="card-body">
         <span class="card-tag">Fitness & Nutrition</span>
@@ -518,7 +557,7 @@
       </div>
       <div class="contact-direct-item">
         <span>📸</span>
-        <span>Instagram: <a href="https://www.instagram.com/by.a.caro/" target="_blank">@by.a.caro</a></span>
+        <span>Instagram: <a href="https://www.instagram.com/by.a.caro/" target="_blank" rel="noopener noreferrer">@by.a.caro</a></span>
       </div>
     </div>
 
@@ -552,21 +591,27 @@
 
       <div class="form-checkbox-group">
         <input type="checkbox" id="privacy" name="privacy" required>
-        <label for="privacy">Ich stimme zu, dass meine Angaben zur Kontaktaufnahme verarbeitet werden. Weitere Infos in der <a href="datenschutz.html" target="_blank">Datenschutzerklärung</a>.</label>
+        <label for="privacy">Ich stimme zu, dass meine Angaben zur Bearbeitung meiner Anfrage verarbeitet und dafür über Formspree (USA) übermittelt werden. Die Einwilligung kann ich jederzeit widerrufen. Weitere Infos in der <a href="datenschutz.html" target="_blank" rel="noopener noreferrer">Datenschutzerklärung</a>.</label>
       </div>
-     <button type="submit" class="btn-submit">Anfrage absenden</button>
+      <button type="submit" class="btn-submit">Anfrage absenden</button>
     </form>
   </div>
 </section>
+
+</main>
 
 <!-- FOOTER -->
 <footer>
   <div>© <span id="year"></span> by.a.caro — UGC Content Creator</div>
   <div>
-    <a href="https://www.instagram.com/by.a.caro/" target="_blank">Instagram</a>
-    <a href="https://de.fiverr.com/" target="_blank">Fiverr</a>
+    <a href="https://www.instagram.com/by.a.caro/" target="_blank" rel="noopener noreferrer">Instagram</a>
     <a href="impressum.html">Impressum</a>
     <a href="datenschutz.html">Datenschutz</a>
   </div>
 </footer>
 
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
